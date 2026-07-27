@@ -8,6 +8,8 @@ ChartExtractor reads a doctor's free-text note about a cancer patient and turns 
 
 **[▶ Try the live app](https://chartextract-f9wfrftqzygappf2pgi3hts.streamlit.app/)** · **[API docs](https://chartextract.onrender.com/docs)**
 
+*Both run on free-tier hosting. If the app shows a sleep notice, click "Yes, get this app back up" and give it a couple of minutes to boot; the API's first response can take about a minute.*
+
 ![ChartExtractor review screen](docs/screenshots/streamlit-review.png)
 
 *The live review screen: the model extracted a structured record from a prostate-cancer note in ~5 seconds for $0.0004 — then flagged 5 fields it wasn't confident about and routed them to a human sign-off panel. It asks instead of guessing.*

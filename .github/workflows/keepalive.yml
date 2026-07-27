@@ -1,0 +1,35 @@
+# Keeps the Streamlit Community Cloud demo awake.
+# Community Cloud puts apps to sleep after 12 hours without traffic, and a
+# sleeping app shows visitors a wake-up wall instead of the demo. This visits
+# the app with a headless browser every 4 hours so the app should not reach
+# the 12-hour idle threshold. Known limits, accepted: GitHub can delay or
+# drop scheduled runs under load (two consecutive drops = exactly 12h), and
+# GitHub disables scheduled workflows after 60 days without repository
+# activity. GitHub emails a warning before disabling; re-enable manually
+# from the Actions tab if that lands.
+name: keepalive
+
+on:
+  schedule:
+    - cron: "23 */4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install playwright==1.61.0
+      - run: playwright install --with-deps chromium
+      - run: python .github/scripts/keepalive.py
