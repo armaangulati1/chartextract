@@ -49,6 +49,8 @@ def test_validator_penalty_routes_to_review():
     assert "primary_site" in output.needs_review
     assert output.fields["primary_site"].confidence <= 0.6
     assert "normalization_drift" in output.fields["primary_site"].flags
+    assert "stage" not in output.needs_review
+    assert output.fields["stage"].flags == []
 
 
 def test_absent_fields_do_not_need_review():

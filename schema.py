@@ -29,6 +29,9 @@ class CancerStage(str, Enum):
     IVA = "IVA"
     IVB = "IVB"
 
+    def __str__(self) -> str:
+        return self.value
+
 
 class EcogPerformanceStatus(IntEnum):
     """ECOG performance status (0 = fully active … 4 = completely disabled)."""
@@ -45,6 +48,9 @@ class BiomarkerStatus(str, Enum):
     NEGATIVE = "negative"
     EQUIVOCAL = "equivocal"
     UNKNOWN = "unknown"
+
+    def __str__(self) -> str:
+        return self.value
 
 
 class Biomarker(BaseModel):
